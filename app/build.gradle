@@ -1,0 +1,226 @@
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies {
+        // Adjust Gradle plugin versions if needed
+        classpath 'com.android.tools.build:gradle:8.8.0'
+        classpath 'org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.0'
+    }
+
+}
+
+plugins {
+    id 'com.android.application'
+}
+
+
+
+tasks.register("prepareKotlinBuildScriptModel"){}
+
+android {
+    namespace 'com.winlator.cmod'
+
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.yakuza0.wrapper"
+        minSdkVersion 26
+
+        targetSdkVersion 28
+
+        versionCode 14
+        versionName "2.3"
+
+        // External native build from Winlator
+        externalNativeBuild {
+            cmake {
+                cppFlags ''
+            }
+        }
+
+
+        ndk {
+            abiFilters 'arm64-v8a'
+        }
+    }
+
+
+    // Java versions: Winlator uses Java 17, Termux-X11 used 1.9
+    // Using 17 is typically fine (covers 1.9 features).
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // Keep Winlator’s buildTypes
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        // If you have a release build type, add it here
+    }
+
+
+    ndkVersion '27.0.12077973'
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+        }
+    }
+
+
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+}
+
+dependencies {
+    // Winlator’s dependencies
+    implementation 'androidx.appcompat:appcompat:1.4.0'
+    implementation 'androidx.preference:preference:1.2.1'
+    implementation 'com.google.android.material:material:1.4.0'
+    implementation 'com.github.luben:zstd-jni:1.5.2-3@aar'
+    implementation 'org.tukaani:xz:1.7'
+    implementation 'org.apache.commons:commons-compress:1.20'
+    implementation 'androidx.activity:activity-ktx:1.4.0'
+    implementation 'androidx.fragment:fragment-ktx:1.4.0'
+    implementation files('libs/MidiSynth/MidiSynth.jar')
+    implementation 'androidx.recyclerview:recyclerview:1.2.0'
+    implementation 'com.squareup.retrofit2:retrofit:2.9.0'
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.squareup.okhttp3:okhttp:4.9.3'
+    implementation 'com.google.code.gson:gson:2.8.8'
+    implementation 'org.conscrypt:conscrypt-android:2.5.2'
+    implementation 'org.bouncycastle:bcprov-jdk15on:1.68'
+    implementation 'org.openjsse:openjsse:1.1.7'
+    implementation 'androidx.core:core:1.0.1'
+    implementation 'com.github.bumptech.glide:glide:4.11.0'
+    implementation 'com.kohlschutter.junixsocket:junixsocket-common:2.6.0'
+    implementation 'com.kohlschutter.junixsocket:junixsocket-native-common:2.6.0'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.11.0'
+    implementation 'com.google.android.flexbox:flexbox:3.0.0'
+    implementation 'com.google.android.material:material:1.6.1'
+}
+
+def wineTxzName = 'proton-9.0-x86_64.txz'
+
+def assetsDirPath = file('src/main/assets').absolutePath
+def imagefsPath = new File(assetsDirPath, 'imagefs.txz')
+def wrapperDirPath = projectDir.parentFile.absolutePath
+def downloadsDir = new File(rootDir, 'build/downloads')
+def winlatorSource = project.findProperty('winlatorSource') ?: ''
+
+def searchPaths = [
+    projectDir.absolutePath,
+    wrapperDirPath,
+    file('tools').absolutePath,
+    System.env.USERPROFILE ? "${System.env.USERPROFILE}/Downloads" : null,
+    System.env.USERPROFILE ? "${System.env.USERPROFILE}/Desktop" : null
+].findAll { it != null }
+
+tasks.register('prepareRuntimeAssets') {
+    doLast {
+        if (winlatorSource) {
+            def sourceFile = new File(winlatorSource)
+            def downloadedFile = sourceFile
+            if (winlatorSource.toLowerCase().startsWith('http')) {
+                downloadsDir.mkdirs()
+                def fileName = new URL(winlatorSource).getFile()
+                def shortName = fileName ? fileName.substring(fileName.lastIndexOf('/') + 1) : 'winlator.apk'
+                downloadedFile = new File(downloadsDir, shortName)
+                if (!downloadedFile.exists() || downloadedFile.length() == 0) {
+                    new URL(winlatorSource).withInputStream { is ->
+                        downloadedFile.withOutputStream { os ->
+                            is.eachByte { b -> os.write(b) }
+                        }
+                    }
+                }
+            }
+            if (!downloadedFile.exists() || downloadedFile.length() == 0) {
+                throw new GradleException("Source file is empty or missing: $downloadedFile")
+            }
+
+            def lower = downloadedFile.name.toLowerCase()
+            def assetsDir = new File(assetsDirPath)
+            assetsDir.mkdirs()
+            def extracted = false
+
+            if (lower.endsWith('.apk')) {
+                def zip = new java.util.zip.ZipFile(downloadedFile)
+                try {
+                    zip.entries().each { entry ->
+                        def name = entry.name
+                        if (!name.startsWith('assets/')) return
+                        def simpleName = new File(name).name
+                        if (!simpleName) return
+                        if (simpleName == 'imagefs.txz' || (simpleName.endsWith('.txz') && (simpleName.startsWith('proton-') || simpleName.startsWith('wine-')))) {
+                            def target = new File(assetsDir, simpleName)
+                            if (!target.exists() || target.length() == 0) {
+                                zip.getInputStream(entry).withCloseable { is ->
+                                    target.withOutputStream { os ->
+                                        is.eachByte { b -> os.write(b) }
+                                    }
+                                }
+                                println "extracted assets/${simpleName}"
+                            } else {
+                                println "skipping existing ${simpleName}"
+                            }
+                            extracted = true
+                        }
+                    }
+                }
+                finally {
+                    zip.close()
+                }
+            }
+            else if (lower.endsWith('.txz')) {
+                def target = new File(assetsDir, downloadedFile.name)
+                if (!target.exists() || target.length() == 0) {
+                    downloadedFile.copyTo(target)
+                    println "copied ${downloadedFile.name}"
+                } else {
+                    println "skipping existing ${downloadedFile.name}"
+                }
+                extracted = true
+            }
+            else {
+                throw new GradleException("Unsupported source type: $downloadedFile (must be .apk or .txz)")
+            }
+
+            if (!extracted) {
+                throw new GradleException("No imagefs.txz or Wine/Proton .txz files were extracted from $downloadedFile")
+            }
+        }
+
+        if (!imagefsPath.exists()) {
+            throw new GradleException(
+                "" +
+                "=== Winlator Runtime Assets Missing ===\n" +
+                "imagefs.txz not found in " + assetsDirPath + "\n" +
+                "Searched directories:\n" +
+                searchPaths.collect { "  - " + it }.join('\n') +
+                "\n" +
+                "To fix: provide a Winlator/CMOD .apk or .txz via -PwinlatorSource=<URL or path>\n" +
+                "Example: .\\gradlew.bat assembleDebug -PwinlatorSource=C:\\path\\to\\winlator.apk\n" +
+                "Or copy imagefs.txz directly into " + assetsDirPath + "\n" +
+                "========================================"
+            )
+        }
+
+        println "Runtime assets present in " + assetsDirPath
+    }
+}
+
+afterEvaluate {
+    tasks.named('assembleDebug') {
+        dependsOn tasks.named('prepareRuntimeAssets')
+    }
+}
+
+
+

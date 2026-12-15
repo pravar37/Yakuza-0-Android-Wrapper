@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/wrapper_background"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="44dp"
+        android:paddingTop="18dp"
+        android:paddingEnd="44dp"
+        android:paddingBottom="18dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1.1"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="210dp"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/logo_yakuza0" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/edosz"
+                android:letterSpacing="0.32"
+                android:text="WRAPPER"
+                android:textColor="@color/wrapper_accent"
+                android:textSize="10sp" />
+
+            <View
+                android:layout_width="54dp"
+                android:layout_height="2dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/wrapper_stroke" />
+
+            <Button
+                android:id="@+id/btnLaunch"
+                android:layout_width="wrap_content"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_launch_button"
+                android:enabled="false"
+                android:fontFamily="@font/edosz"
+                android:letterSpacing="0.12"
+                android:minWidth="200dp"
+                android:paddingStart="34dp"
+                android:paddingEnd="34dp"
+                android:stateListAnimator="@null"
+                android:text="@string/action_launch"
+                android:textAllCaps="false"
+                android:textColor="@color/launch_button_text"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:id="@+id/cardFolder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/statusDot"
+                        android:layout_width="7dp"
+                        android:layout_height="7dp"
+                        android:background="@drawable/bg_status_dot" />
+
+                    <TextView
+                        android:id="@+id/statusTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="7dp"
+                        android:fontFamily="@font/edosz"
+                        android:text="@string/status_no_folder"
+                        android:textColor="@color/wrapper_text_primary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/statusPath"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:fontFamily="@font/edosz"
+                    android:text="@string/hint_select_folder"
+                    android:textColor="@color/wrapper_text_secondary"
+                    android:textSize="10sp" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/statusDetail"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/edosz"
+                        android:textColor="@color/wrapper_text_secondary"
+                        android:textSize="10sp" />
+
+                    <TextView
+                        android:id="@+id/folderAction"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:fontFamily="@font/edosz"
+                        android:letterSpacing="0.1"
+                        android:text="@string/action_select_folder"
+                        android:textColor="@color/wrapper_accent"
+                        android:textSize="10sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="0.9"
+            android:gravity="end"
+            android:orientation="vertical"
+            android:paddingStart="28dp">
+
+            <TextView
+                android:id="@+id/deviceSoc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/edosz"
+                android:text="Detecting…"
+                android:textColor="@color/wrapper_text_secondary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/deviceGpu"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/edosz"
+                android:text="Detecting…"
+                android:textColor="@color/wrapper_text_secondary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/deviceTier"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/edosz"
+                android:text="Auto"
+                android:textColor="@color/wrapper_accent"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/deviceDriver"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/edosz"
+                android:text="Detecting…"
+                android:textColor="@color/wrapper_text_secondary"
+                android:textSize="11sp" />
+
+            <Spinner
+                android:id="@+id/presetSpinner"
+                android:layout_width="230dp"
+                android:layout_height="42dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_field"
+                android:fontFamily="@font/edosz"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:popupBackground="@drawable/bg_field"
+                android:spinnerMode="dropdown" />
+
+            <TextView
+                android:id="@+id/presetSummary"
+                android:layout_width="230dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/edosz"
+                android:gravity="end"
+                android:textColor="@color/wrapper_text_secondary"
+                android:textSize="9sp" />
+
+            <TextView
+                android:layout_width="230dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/edosz"
+                android:gravity="end"
+                android:letterSpacing="0.18"
+                android:text="GRAPHICS PROFILE"
+                android:textColor="@color/wrapper_text_secondary"
+                android:textSize="9sp" />
+
+            <Spinner
+                android:id="@+id/qualitySpinner"
+                android:layout_width="230dp"
+                android:layout_height="42dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_field"
+                android:fontFamily="@font/edosz"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:popupBackground="@drawable/bg_field"
+                android:spinnerMode="dropdown" />
+
+            <TextView
+                android:id="@+id/qualitySummary"
+                android:layout_width="230dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/edosz"
+                android:gravity="end"
+                android:textColor="@color/wrapper_text_secondary"
+                android:textSize="9sp" />
+
+            <View
+                android:layout_width="160dp"
+                android:layout_height="1dp"
+                android:layout_marginTop="8dp"
+                android:background="@color/wrapper_stroke" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/frameRateLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/edosz"
+                    android:text="FRAME RATE  60"
+                    android:textColor="@color/wrapper_text_secondary"
+                    android:textSize="10sp" />
+
+                <Switch
+                    android:id="@+id/switchFrameRate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:scaleX="0.7"
+                    android:scaleY="0.7" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/edosz"
+                    android:text="@string/fps_counter"
+                    android:textColor="@color/wrapper_text_secondary"
+                    android:textSize="10sp" />
+
+                <Switch
+                    android:id="@+id/switchShowFps"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:scaleX="0.7"
+                    android:scaleY="0.7" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/edosz"
+                    android:text="@string/cutscene_full_framerate"
+                    android:textColor="@color/wrapper_text_secondary"
+                    android:textSize="10sp" />
+
+                <Switch
+                    android:id="@+id/switchFullCutscenes"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:scaleX="0.7"
+                    android:scaleY="0.7" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="end|center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/edosz"
+                    android:text="ON-SCREEN CONTROLS"
+                    android:textColor="@color/wrapper_text_secondary"
+                    android:textSize="10sp" />
+
+                <Switch
+                    android:id="@+id/switchOnscreenControls"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:scaleX="0.7"
+                    android:scaleY="0.7" />
+            </LinearLayout>
+
+
+            <Button
+                android:id="@+id/btnCheckFiles"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_field"
+                android:enabled="true"
+                android:fontFamily="@font/edosz"
+                android:letterSpacing="0.08"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:stateListAnimator="@null"
+                android:text="@string/check_game_files"
+                android:textAllCaps="false"
+                android:textColor="@color/wrapper_text_secondary"
+                android:textSize="9sp" />
+
+            <Button
+                android:id="@+id/btnResetStability"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_field"
+                android:enabled="true"
+                android:fontFamily="@font/edosz"
+                android:letterSpacing="0.08"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:stateListAnimator="@null"
+                android:text="RESET STABILITY CONFIG"
+                android:textAllCaps="false"
+                android:textColor="@color/wrapper_text_secondary"
+                android:textSize="9sp" />
+
+            <TextView
+                android:id="@+id/runtimeNote"
+                android:layout_width="230dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_field"
+                android:fontFamily="@font/edosz"
+                android:padding="10dp"
+                android:textColor="@color/status_missing"
+                android:textSize="10sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:layout_width="230dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/edosz"
+                android:gravity="end"
+                android:text="@string/footer_note"
+                android:textColor="@color/wrapper_stroke"
+                android:textSize="8sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

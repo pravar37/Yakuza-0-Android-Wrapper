@@ -1,0 +1,15 @@
+*.iml
+.gradle
+.idea/
+.DS_Store
+local.properties
+/build
+/captures
+.externalNativeBuild
+.cxx
+/dist
+*.apk
+*.log
+
+# Large runtime archives extracted at build time from official Winlator/CMOD APK
+*.txz
