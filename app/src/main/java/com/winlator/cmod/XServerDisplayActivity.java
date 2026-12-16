@@ -2811,7 +2811,6 @@ public class XServerDisplayActivity extends AppCompatActivity implements Navigat
                 args += "\"" + shortcut.path + "\"" + execArgs;
             } else {
                 String exeDir = FileUtils.getDirname(shortcut.path);
-                if (exeDir.matches("[A-Za-z]:")) exeDir += "\\";
                 String filename = FileUtils.getName(shortcut.path);
 
                 int dotIndex = filename.lastIndexOf(".");
