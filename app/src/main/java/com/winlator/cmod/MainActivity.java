@@ -417,13 +417,13 @@ public class MainActivity extends AppCompatActivity {
         if (root == null) {
             statusTitle.setText(R.string.status_no_folder);
             statusPath.setText(R.string.hint_select_folder);
-            statusDetail.setText("Yakuza0.exe is expected at the folder root or inside media/.");
+            statusDetail.setText("Select the Yakuza 0 folder that contains Yakuza0.exe.");
         } else {
             statusTitle.setText(ready ? R.string.status_ready : R.string.status_missing_exe);
             statusPath.setText(GamePaths.displayPath(root));
             statusDetail.setText(ready
                     ? "D:\\" + GamePaths.relativeWinePath(root, executable)
-                    : "Yakuza0.exe is expected at the folder root or inside media/.");
+                    : "Yakuza0.exe is expected at the folder root or inside a subfolder.");
         }
 
         folderAction.setText(ready ? R.string.action_change_folder : R.string.action_select_folder);
@@ -439,7 +439,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void chooseFolder() {
         if (!GamePaths.hasAllFilesAccess()) {
-            launchSystemPicker();
+            requestGameFolderAccess();
             return;
         }
 
@@ -453,6 +453,15 @@ public class MainActivity extends AppCompatActivity {
                     }
                 })
                 .setNeutralButton("Grant all files access", (dialog, which) -> GamePaths.requestAllFilesAccess(this))
+                .show();
+    }
+
+    private void requestGameFolderAccess() {
+        new AlertDialog.Builder(this)
+                .setTitle("Allow file access")
+                .setMessage("The wrapper needs all files access to read your game folder and find Yakuza0.exe.\n\nTurn on the switch on the next screen, then come back and select the folder again.")
+                .setPositiveButton("Open settings", (dialog, which) -> GamePaths.requestAllFilesAccess(this))
+                .setNegativeButton("Cancel", null)
                 .show();
     }
 
@@ -478,8 +487,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void applySelectedRoot(File root, @Nullable Uri uri) {
+        File normalized = GamePaths.gameRoot(root);
         SharedPreferences.Editor editor = sharedPreferences.edit();
-        editor.putString(WrapperConfig.KEY_GAME_PATH, root.getAbsolutePath());
+        editor.putString(WrapperConfig.KEY_GAME_PATH, normalized.getAbsolutePath());
         if (uri != null) {
             editor.putString(WrapperConfig.KEY_GAME_URI, uri.toString());
         } else {
@@ -488,11 +498,24 @@ public class MainActivity extends AppCompatActivity {
         editor.apply();
 
         refreshStatus();
-        if (GamePaths.findExecutable(root) == null) {
-            showError(getString(R.string.game_not_found_title),
-                    "Yakuza0.exe was not found in this folder or its media subfolder.\n\n"
-                            + GamePaths.displayPath(root));
+        if (GamePaths.findExecutable(normalized) != null) return;
+
+        if (!GamePaths.hasAllFilesAccess()) {
+            requestGameFolderAccess();
+            return;
         }
+
+        File[] children = normalized.listFiles();
+        if (children == null) {
+            showError("Folder cannot be read",
+                    "The wrapper cannot read this folder. Move the game to internal storage or grant all files access.\n\n"
+                            + GamePaths.displayPath(normalized));
+            return;
+        }
+
+        showError(getString(R.string.game_not_found_title),
+                "Yakuza0.exe was not found in this folder or its subfolders.\n\n"
+                        + GamePaths.displayPath(normalized));
     }
 
     private void launchGame() {
@@ -940,6 +963,8 @@ public class MainActivity extends AppCompatActivity {
                 File root = GamePaths.resolveTreeUri(uri);
                 if (root != null) {
                     applySelectedRoot(root, uri);
+                } else if (!GamePaths.hasAllFilesAccess()) {
+                    requestGameFolderAccess();
                 } else if (GamePaths.hasAllFilesAccess()) {
                     browseStorage();
                 } else {

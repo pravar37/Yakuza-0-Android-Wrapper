@@ -9,9 +9,13 @@ import android.provider.DocumentsContract;
 import android.provider.Settings;
 
 import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public final class GamePaths {
+
+    private static final int SEARCH_DEPTH = 3;
 
     private GamePaths() {
     }
@@ -31,6 +35,9 @@ public final class GamePaths {
             File base;
             if (volume.equalsIgnoreCase("primary")) {
                 base = Environment.getExternalStorageDirectory();
+            } else if (volume.equalsIgnoreCase("raw")) {
+                File raw = new File(relative);
+                return raw.isDirectory() ? raw : null;
             } else {
                 base = new File("/storage", volume);
             }
@@ -45,12 +52,32 @@ public final class GamePaths {
         if (root == null || !root.isDirectory()) return null;
         File direct = findChild(root, "Yakuza0.exe");
         if (direct != null && direct.isFile()) return direct;
-        File media = findChild(root, "media");
-        if (media != null && media.isDirectory()) {
-            File nested = findChild(media, "Yakuza0.exe");
-            if (nested != null && nested.isFile()) return nested;
+
+        List<File> level = new ArrayList<>();
+        level.add(root);
+        for (int depth = 1; depth <= SEARCH_DEPTH && !level.isEmpty(); depth++) {
+            List<File> next = new ArrayList<>();
+            for (File directory : level) {
+                File[] children = directory.listFiles();
+                if (children == null) continue;
+                for (File child : children) {
+                    if (child.isDirectory()) {
+                        if (!child.getName().equalsIgnoreCase("Android")) next.add(child);
+                    } else if (child.getName().equalsIgnoreCase("Yakuza0.exe")) {
+                        return child;
+                    }
+                }
+            }
+            level = next;
         }
         return null;
+    }
+
+    public static File gameRoot(File selected) {
+        File executable = findExecutable(selected);
+        if (executable == null) return selected;
+        File parent = executable.getParentFile();
+        return parent != null ? parent : selected;
     }
 
     public static String relativeWinePath(File root, File executable) {
