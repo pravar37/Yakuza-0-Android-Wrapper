@@ -79,12 +79,12 @@ def banner():
     d.rounded_rectangle((w // 2 - total / 2 - 150, bar_y, w // 2 - total / 2 - 36, bar_y + 8), radius=4, fill=ACCENT)
     d.rounded_rectangle((w // 2 + total / 2 + 36, bar_y, w // 2 + total / 2 + 150, bar_y + 8), radius=4, fill=ACCENT)
 
-    k_y = 704
-    k_spacing = 8
-    _, k_total = tracked(d, "ANDROID LAUNCHER", f_small, k_spacing, MUTED)
-    d.rounded_rectangle((w // 2 - k_total / 2 - 180, k_y + 14, w // 2 - k_total / 2 - 26, k_y + 18), radius=2, fill=(60, 60, 72))
-    d.rounded_rectangle((w // 2 + k_total / 2 + 26, k_y + 14, w // 2 + k_total / 2 + 180, k_y + 18), radius=2, fill=(60, 60, 72))
-    draw_tracked(d, (w / 2, k_y), "ANDROID LAUNCHER", f_small, k_spacing, MUTED)
+    k_y = 708
+    k_spacing = 7
+    _, k_total = tracked(d, "BY PRAVAR37", f_small, k_spacing, MUTED)
+    d.rounded_rectangle((w // 2 - k_total / 2 - 150, k_y + 14, w // 2 - k_total / 2 - 26, k_y + 18), radius=2, fill=(60, 60, 72))
+    d.rounded_rectangle((w // 2 + k_total / 2 + 26, k_y + 14, w // 2 + k_total / 2 + 150, k_y + 18), radius=2, fill=(60, 60, 72))
+    draw_tracked(d, (w / 2, k_y), "BY PRAVAR37", f_small, k_spacing, MUTED)
 
     out = OUT / "logo-yakuza0-wrapper.png"
     img.convert("RGB").save(out, optimize=True)
