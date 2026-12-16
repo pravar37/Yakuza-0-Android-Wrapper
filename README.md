@@ -6,7 +6,7 @@
 
 Yakuza 0 Wrapper is an Android launcher for running Yakuza 0 on phones. It is built on Winlator and packs the settings, controls, and presets that Yakuza 0 needs.
 
-Current version: **2.3** (`com.yakuza0.wrapper`)
+Current version: **v0 Beta** (`com.yakuza0.wrapper`)
 
 ## Features
 
