@@ -1,5 +1,5 @@
 <p align="center">
-	<img src="design/logo-yakuza0.png" width="376" alt="Yakuza 0 Wrapper Logo" />
+	<img src="design/logo-yakuza0-wrapper.png" width="720" alt="Yakuza 0 Wrapper Logo" />
 </p>
 
 # Yakuza 0 Wrapper
