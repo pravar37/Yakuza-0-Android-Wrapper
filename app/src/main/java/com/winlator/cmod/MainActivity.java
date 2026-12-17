@@ -801,7 +801,7 @@ public class MainActivity extends AppCompatActivity {
         File winePrefix = new File(container.getRootDir(), ".wine");
         for (String dir : GRAPHICS_INI_DIRS) {
             File folder = new File(winePrefix, dir);
-            if (!folder.isDirectory()) continue;
+            if (!folder.isDirectory() && !folder.mkdirs()) continue;
             File ini = new File(folder, "graphics.ini");
             String content = ini.isFile() ? FileUtils.readString(ini) : "";
             if (content == null) continue;
