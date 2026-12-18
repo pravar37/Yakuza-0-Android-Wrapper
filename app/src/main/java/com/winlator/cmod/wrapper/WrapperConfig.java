@@ -46,8 +46,10 @@ public final class WrapperConfig {
                 .getBoolean(KEY_FULL_CUTSCENES, false);
     }
 
-    public static String envVars(GamePreset preset) {
-        return preset.envVars() + " WINEDLLOVERRIDES=" + DLL_OVERRIDES;
+    public static String envVars(GamePreset preset, boolean mali) {
+        String envVars = preset.envVars() + " WINEDLLOVERRIDES=" + DLL_OVERRIDES;
+        if (mali) envVars += " " + MaliProfile.envVars();
+        return envVars;
     }
 
     public static String drives(String absoluteGamePath) {

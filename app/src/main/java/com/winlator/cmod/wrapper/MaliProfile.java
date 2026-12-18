@@ -3,11 +3,12 @@ package com.winlator.cmod.wrapper;
 import com.winlator.cmod.core.DefaultVersion;
 
 public final class MaliProfile {
-    public static final String GRAPHICS_DRIVER = "wrapper";
+    public static final String GRAPHICS_DRIVER = "wrapper-mali";
     public static final String DRIVER_VERSION = "System";
-    public static final String DXVK_VERSION = "1.10.3";
+    public static final String DXVK_VERSION = "1.11.1-sarek";
     public static final String RESOLUTION = "1280x720";
     public static final String BLOCKED_EXTENSIONS = "VK_EXT_extended_dynamic_state";
+    public static final String BCN_EMULATION = "FORCE_BCN_EMULATION=1";
 
     public static final String[][] GRAPHICS_INI_DEFAULTS = {
             {"Windowed", "1"},
@@ -22,6 +23,10 @@ public final class MaliProfile {
 
     public static String graphicsDriver() {
         return GRAPHICS_DRIVER;
+    }
+
+    public static String envVars() {
+        return BCN_EMULATION;
     }
 
     public static String graphicsDriverConfig() {

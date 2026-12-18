@@ -593,7 +593,7 @@ public class MainActivity extends AppCompatActivity {
     private void applyContainer(Container container, File root, DeviceProfile active) {
         container.setName(WrapperConfig.CONTAINER_NAME);
         container.setScreenSize(effectiveScreenSize(selectedQuality()));
-        container.setEnvVars(WrapperConfig.envVars(active.tier));
+        container.setEnvVars(WrapperConfig.envVars(active.tier, active.mali));
         container.setGraphicsDriver(active.graphicsDriver());
         container.setGraphicsDriverConfig(active.graphicsDriverConfig());
         container.setDXWrapper(WrapperConfig.DXWRAPPER);
@@ -622,7 +622,7 @@ public class MainActivity extends AppCompatActivity {
         JSONObject data = new JSONObject();
         data.put("name", WrapperConfig.CONTAINER_NAME);
         data.put("screenSize", effectiveScreenSize(selectedQuality()));
-        data.put("envVars", WrapperConfig.envVars(active.tier));
+        data.put("envVars", WrapperConfig.envVars(active.tier, active.mali));
         data.put("graphicsDriver", active.graphicsDriver());
         data.put("graphicsDriverConfig", active.graphicsDriverConfig());
         data.put("dxwrapper", WrapperConfig.DXWRAPPER);
